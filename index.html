@@ -89,6 +89,7 @@ footer{text-align:center;padding:25px;color:#61758f;font-size:13px}
   <h1>Your Order, Our Priority</h1>
   <p>Welcome to SWIFTRAY. We deliver your packages safely and reliably.</p>
   <button type="button" onclick="showScreen('order')">GET STARTED</button>
+  <button type="button" class="secondary" onclick="showScreen('trackOrder')">TRACK MY ORDER</button>
   <button type="button" class="secondary" onclick="showScreen('adminLogin')">ADMIN LOGIN</button>
  </div>
 </section>
@@ -168,6 +169,23 @@ footer{text-align:center;padding:25px;color:#61758f;font-size:13px}
  </div>
 </section>
 
+<!-- CUSTOMER ORDER TRACKING -->
+<section id="trackOrder" class="screen">
+ <div class="card">
+  <h1>Track Your Order</h1>
+  <p>Enter your SWIFTRAY tracking reference to check your delivery status.</p>
+
+  <label>Tracking Reference</label>
+  <input id="trackingInput" placeholder="Example: SW123456789">
+
+  <button type="button" id="trackButton" onclick="trackMyOrder()">CHECK ORDER STATUS</button>
+
+  <div id="trackingResult"></div>
+
+  <button type="button" class="secondary" onclick="showScreen('home')">BACK HOME</button>
+ </div>
+</section>
+
 <!-- ORDER CONFIRMATION -->
 <section id="tracking" class="screen">
  <div class="card">
@@ -175,6 +193,7 @@ footer{text-align:center;padding:25px;color:#61758f;font-size:13px}
   <p id="confirmation"></p>
   <p id="orderStatus"></p>
   <button type="button" onclick="showScreen('home')">HOME</button>
+  <button type="button" class="secondary" onclick="showScreen('trackOrder')">TRACK MY ORDER</button>
  </div>
 </section>
 
@@ -408,6 +427,63 @@ async function loadOrders(){
   card.appendChild(update);
   list.appendChild(card);
  });
+}
+
+// CUSTOMER TRACKING FUNCTION
+async function trackMyOrder(){
+ const reference = document.getElementById('trackingInput').value.trim();
+ const result = document.getElementById('trackingResult');
+ const button = document.getElementById('trackButton');
+
+ if(!reference){
+  result.textContent = 'Please enter your tracking reference.';
+  return;
+ }
+
+ button.disabled = true;
+ button.textContent = 'CHECKING...';
+ result.textContent = 'Searching for your order...';
+
+ try{
+  const {data,error} = await supabaseClient.rpc(
+   'track_swiftray_order',
+   {p_tracking_number:reference}
+  );
+
+  if(error){
+   result.textContent = 'Unable to check order. Please try again.';
+   console.error(error);
+   return;
+  }
+
+  if(!data || data.length === 0){
+   result.textContent = 'No order found. Please check your reference.';
+   return;
+  }
+
+  const order = data[0];
+
+  const heading = document.createElement('h3');
+  heading.textContent = 'Your Delivery Status';
+
+  const status = document.createElement('p');
+  status.textContent = 'Status: ' + order.delivery_status;
+
+  const updated = document.createElement('p');
+  updated.textContent = order.updated_at
+   ? 'Last updated: ' + new Date(order.updated_at).toLocaleString()
+   : '';
+
+  result.replaceChildren(heading,status,updated);
+
+ }catch(error){
+  result.textContent = 'Connection problem. Please try again.';
+  console.error(error);
+
+ }finally{
+  button.disabled = false;
+  button.textContent = 'CHECK ORDER STATUS';
+ }
 }
 
 // ADMIN LOGOUT
