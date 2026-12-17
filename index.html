@@ -1,7 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SWIFTRAY | Delivery Made Easy</title>
@@ -106,10 +106,7 @@ alert('GPS location captured successfully!');
 function(){
 alert('GPS unavailable. Please enter your address manually.');
 }
-);
-}
-
-document.getElementById('orderForm').addEventListener('submit',function(e){
+document.getElementById('orderForm').addEventListener('submit',async function(e){
 e.preventDefault();
 const order={
 number:'SW'+Date.now(),
@@ -121,13 +118,36 @@ item:document.getElementById('item').value,
 payment:document.getElementById('payment').value,
 status:'Order placed - Waiting for acceptance'
 };
-localStorage.setItem(order.number,JSON.stringify(order));
+const { data, error } = await supabaseClient
+  .from('orders')
+  .insert([{
+    tracking_number: order.number,
+    customer_name: order.name,
+    phone: order.phone,
+    pickup_address: order.pickup,
+    delivery_address: order.delivery,
+    package_description: order.item,
+    payment_method: order.payment
+  }])
+  .select();
+
+if (error) {
+  alert('Order failed: ' + error.message);
+  return;
+}
 document.getElementById('orderNumber').textContent=order.number;
 document.getElementById('orderStatus').textContent=order.status;
 document.getElementById('order').classList.add('hidden');
 document.getElementById('tracking').classList.remove('hidden');
 window.scrollTo(0,0);
 });
+const SUPABASE_URL = "PASTE_YOUR_PROJECT_URL_HERE";
+const SUPABASE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 </script>
 </body>
 </html>
