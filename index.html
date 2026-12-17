@@ -197,26 +197,48 @@ function getGPS(field){
 }
 
 // PLACE ORDER
-document.getElementById('orderForm').addEventListener('submit',function(e){
- e.preventDefault();
 
- const number='SW'+Date.now();
+document.getElementById('orderForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
 
- const name=document.getElementById('name').value;
- const pickup=document.getElementById('pickup').value;
- const delivery=document.getElementById('delivery').value;
- const payment=document.getElementById('payment').value;
+  const number = 'SW' + Date.now();
 
- document.getElementById('confirmation').textContent=
-  'Thank you, '+name+'. Your order reference is '+number+
-  '. Pickup: '+pickup+'. Delivery: '+delivery+
-  '. Payment: '+payment+'.';
+  const name = document.getElementById('name').value;
+  const phone = document.getElementById('phone').value;
+  const pickup = document.getElementById('pickup').value;
+  const delivery = document.getElementById('delivery').value;
+  const item = document.getElementById('item').value;
+  const payment = document.getElementById('payment').value;
 
- document.getElementById('orderStatus').textContent=
-  'Status: Order received. Awaiting confirmation.';
+  const { error } = await supabaseClient
+    .from('orders')
+    .insert([{
+      tracking_number: number,
+      customer_name: name,
+      phone: phone,
+      pickup_address: pickup,
+      delivery_address: delivery,
+      package_description: item,
+      payment_method: payment
+    }]);
 
- showScreen('tracking');
+  if (error) {
+    alert('Order could not be saved. Please try again.');
+    console.error(error);
+    return;
+  }
+
+  document.getElementById('confirmation').textContent =
+    'Thank you, ' + name + '. Your order reference is ' + number +
+    '. Pickup: ' + pickup + '. Delivery: ' + delivery +
+    '. Payment: ' + payment + '.';
+
+  document.getElementById('orderStatus').textContent =
+    'Status: Order received. Awaiting confirmation.';
+
+  showScreen('tracking');
 });
+
 
 </script>
  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
