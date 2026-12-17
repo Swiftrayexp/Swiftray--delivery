@@ -8,250 +8,182 @@
 
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#f2f7ff;
- color:#12345b;
-}
-header{
- background:#0756b5;
- color:white;
- padding:20px;
- text-align:center;
-}
-.logo{
- font-size:30px;
- font-weight:bold;
- letter-spacing:3px;
-}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f7ff;color:#12345b}
+header{background:#0756b5;color:white;padding:20px;text-align:center}
+.logo{font-size:30px;font-weight:bold;letter-spacing:3px}
 .tag{font-size:13px}
 main{max-width:520px;margin:auto;padding:18px}
 .screen{display:none}
 .screen.active{display:block}
-.hero{
- text-align:center;
- background:white;
- padding:20px;
- border-radius:18px;
-}
-.hero img{
- width:100%;
- border-radius:15px;
-}
+.hero{text-align:center;background:white;padding:20px;border-radius:18px}
+.hero img{width:100%;border-radius:15px}
 h1{color:#0756b5}
 p{line-height:1.6}
-button{
- width:100%;
- padding:15px;
- border:0;
- border-radius:10px;
- background:#0756b5;
- color:white;
- font-size:16px;
- font-weight:bold;
- margin-top:12px;
-}
-.secondary{
- background:white;
- color:#0756b5;
- border:2px solid #0756b5;
-}
-.card{
- background:white;
- padding:20px;
- border-radius:15px;
- margin-top:15px;
-}
-input,select,textarea{
- width:100%;
- padding:13px;
- margin:8px 0 14px;
- border:1px solid #b8cce5;
- border-radius:8px;
- font-size:15px;
-}
+button{width:100%;padding:15px;border:0;border-radius:10px;background:#0756b5;color:white;font-size:16px;font-weight:bold;margin-top:12px}
+.secondary{background:white;color:#0756b5;border:2px solid #0756b5}
+.card{background:white;padding:20px;border-radius:15px;margin-top:15px}
+input,select,textarea{width:100%;padding:13px;margin:8px 0 14px;border:1px solid #b8cce5;border-radius:8px;font-size:15px}
 label{font-weight:bold}
-footer{
- text-align:center;
- padding:25px;
- color:#61758f;
- font-size:13px;
-}
+footer{text-align:center;padding:25px;color:#61758f;font-size:13px}
 </style>
 </head>
 
 <body>
 
 <header>
- <div class="logo">SWIFTRAY</div>
- <div class="tag">FAST • SAFE • RELIABLE DELIVERY</div>
+<div class="logo">SWIFTRAY</div>
+<div class="tag">FAST • SAFE • RELIABLE DELIVERY</div>
 </header>
 
 <main>
 
-<!-- WELCOME SCREEN -->
 <section id="home" class="screen active">
- <div class="hero">
-  <img src="swiftray-rider.png" alt="SWIFTRAY anime delivery rider">
-  <h1>Your Order, Our Priority</h1>
-  <p>Welcome to SWIFTRAY. We deliver your packages safely and reliably.</p>
-  <button onclick="showScreen('order')">GET STARTED</button>
- </div>
+<div class="hero">
+<img src="swiftray-rider.png" alt="SWIFTRAY delivery rider">
+<h1>Your Order, Our Priority</h1>
+<p>Welcome to SWIFTRAY. We deliver your packages safely and reliably.</p>
+<button onclick="showScreen('order')">GET STARTED</button>
+</div>
 </section>
 
-<!-- ORDER SCREEN -->
 <section id="order" class="screen">
- <div class="card">
-  <h1>Place Your Order</h1>
+<div class="card">
+<h1>Place Your Order</h1>
 
-  <form id="orderForm">
+<form id="orderForm">
 
-   <label>Full Name</label>
-   <input id="name" required placeholder="Enter your name">
+<label>Full Name</label>
+<input id="name" required placeholder="Enter your name">
 
-   <label>Phone Number</label>
-   <input id="phone" type="tel" required placeholder="Enter phone number">
+<label>Phone Number</label>
+<input id="phone" type="tel" required placeholder="Enter phone number">
 
-   <label>Pickup Address</label>
-   <input id="pickup" required placeholder="Enter pickup address">
-   <button type="button" class="secondary" onclick="getGPS('pickup')">
-    📍 USE MY GPS FOR PICKUP
-   </button>
+<label>Pickup Address</label>
+<input id="pickup" required placeholder="Enter pickup address">
+<button type="button" class="secondary" onclick="getGPS('pickup')">📍 USE MY GPS FOR PICKUP</button>
 
-   <label>Delivery Address</label>
-   <input id="delivery" required placeholder="Enter delivery address">
-   <button type="button" class="secondary" onclick="getGPS('delivery')">
-    📍 USE MY GPS FOR DELIVERY
-   </button>
+<label>Delivery Address</label>
+<input id="delivery" required placeholder="Enter delivery address">
+<button type="button" class="secondary" onclick="getGPS('delivery')">📍 USE MY GPS FOR DELIVERY</button>
 
-   <label>Package Description</label>
-   <textarea id="item" required placeholder="What are we delivering?"></textarea>
+<label>Package Description</label>
+<textarea id="item" required placeholder="What are we delivering?"></textarea>
 
-   <label>Payment Method</label>
-   <select id="payment" required>
-    <option value="">Choose payment</option>
-    <option>Cash</option>
-    <option>Bank Transfer</option>
-   </select>
+<label>Payment Method</label>
+<select id="payment" required>
+<option value="">Choose payment</option>
+<option>Cash</option>
+<option>Bank Transfer</option>
+</select>
 
-   <button type="submit">PLACE ORDER</button>
-  </form>
+<button type="submit" id="submitButton">PLACE ORDER</button>
+</form>
 
-  <button class="secondary" onclick="showScreen('home')">BACK</button>
- </div>
+<button class="secondary" onclick="showScreen('home')">BACK</button>
+</div>
 </section>
 
-<!-- TRACKING SCREEN -->
 <section id="tracking" class="screen">
- <div class="card">
-  <h1>Order Confirmation</h1>
-  <p id="confirmation"></p>
-  <p id="orderStatus">Status: Order received.</p>
-  <button onclick="showScreen('home')">HOME</button>
- </div>
+<div class="card">
+<h1>Order Confirmation</h1>
+<p id="confirmation"></p>
+<p id="orderStatus">Status: Order received.</p>
+<button onclick="showScreen('home')">HOME</button>
+</div>
 </section>
 
 </main>
 
-<footer>
- © SWIFTRAY Delivery. Fast • Safe • Reliable.
-</footer>
+<footer>© SWIFTRAY Delivery. Fast • Safe • Reliable.</footer>
 
-<script>
-
-// CHANGE BETWEEN SCREENS
-function showScreen(id){
- document.querySelectorAll('.screen').forEach(function(s){
-  s.classList.remove('active');
- });
- document.getElementById(id).classList.add('active');
- window.scrollTo(0,0);
-}
-
-// GPS FUNCTION
-function getGPS(field){
- if(!navigator.geolocation){
-  alert("GPS is not supported by this browser.");
-  return;
- }
-
- navigator.geolocation.getCurrentPosition(
-  function(position){
-   const lat=position.coords.latitude;
-   const lng=position.coords.longitude;
-
-   document.getElementById(field).value=
-    lat+", "+lng;
-   alert("GPS location captured successfully!");
-  },
-  function(error){
-   alert("Location unavailable. Please allow location access and try again.");
-  },
-  {
-   enableHighAccuracy:true,
-   timeout:15000,
-   maximumAge:0
-  }
- );
-}
-
-// PLACE ORDER
-
-document.getElementById('orderForm').addEventListener('submit', async function(e) {
-  e.preventDefault();
-
-  const number = 'SW' + Date.now();
-
-  const name = document.getElementById('name').value;
-  const phone = document.getElementById('phone').value;
-  const pickup = document.getElementById('pickup').value;
-  const delivery = document.getElementById('delivery').value;
-  const item = document.getElementById('item').value;
-  const payment = document.getElementById('payment').value;
-
-  const { error } = await supabaseClient
-    .from('orders')
-    .insert([{
-      tracking_number: number,
-      customer_name: name,
-      phone: phone,
-      pickup_address: pickup,
-      delivery_address: delivery,
-      package_description: item,
-      payment_method: payment
-    }]);
-
-  if (error) {
-  alert('Database error: ' + error.message);
-  console.error(error);
-  return;
-  }
-  }
-
-  document.getElementById('confirmation').textContent =
-    'Thank you, ' + name + '. Your order reference is ' + number +
-    '. Pickup: ' + pickup + '. Delivery: ' + delivery +
-    '. Payment: ' + payment + '.';
-
-  document.getElementById('orderStatus').textContent =
-    'Status: Order received. Awaiting confirmation.';
-
-  showScreen('tracking');
-});
-
-
-</script>
- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
 const SUPABASE_URL = "https://esbeloybbijlijfdewzk.supabase.co";
 const SUPABASE_KEY = "sb_publishable_070ehk-pNyPxGUuYJEIXog_p90LvDqf";
 
 const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
+SUPABASE_URL,
+SUPABASE_KEY
 );
+
+function showScreen(id){
+document.querySelectorAll('.screen').forEach(function(s){
+s.classList.remove('active');
+});
+document.getElementById(id).classList.add('active');
+window.scrollTo(0,0);
+}
+
+function getGPS(field){
+if(!navigator.geolocation){
+alert("GPS is not supported by this browser.");
+return;
+}
+navigator.geolocation.getCurrentPosition(
+function(position){
+const lat=position.coords.latitude;
+const lng=position.coords.longitude;
+document.getElementById(field).value=lat+", "+lng;
+alert("GPS location captured successfully!");
+},
+function(){
+alert("Location unavailable. Please allow location access and try again.");
+},
+{enableHighAccuracy:true,timeout:15000,maximumAge:0}
+);
+}
+
+document.getElementById('orderForm').addEventListener('submit', async function(e){
+e.preventDefault();
+
+const button=document.getElementById('submitButton');
+button.disabled=true;
+button.textContent='SENDING ORDER...';
+
+const number='SW'+Date.now();
+const name=document.getElementById('name').value.trim();
+const phone=document.getElementById('phone').value.trim();
+const pickup=document.getElementById('pickup').value.trim();
+const delivery=document.getElementById('delivery').value.trim();
+const item=document.getElementById('item').value.trim();
+const payment=document.getElementById('payment').value;
+
+try {
+const {error}=await supabaseClient.from('orders').insert([{
+tracking_number:number,
+customer_name:name,
+phone:phone,
+pickup_address:pickup,
+delivery_address:delivery,
+package_description:item,
+payment_method:payment
+}]);
+
+if(error){
+alert('Database error: '+error.message);
+return;
+}
+
+document.getElementById('confirmation').textContent=
+'Thank you, '+name+'. Your order reference is '+number+
+'. Pickup: '+pickup+'. Delivery: '+delivery+
+'. Payment: '+payment+'.';
+
+document.getElementById('orderStatus').textContent=
+'Status: Order received. Awaiting confirmation.';
+
+showScreen('tracking');
+
+} catch(err) {
+alert('Connection problem. Please try again.');
+console.error(err);
+} finally {
+button.disabled=false;
+button.textContent='PLACE ORDER';
+}
+});
 </script>
+
 </body>
 </html>
