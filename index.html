@@ -223,9 +223,10 @@ document.getElementById('orderForm').addEventListener('submit', async function(e
     }]);
 
   if (error) {
-    alert('Order could not be saved. Please try again.');
-    console.error(error);
-    return;
+  alert('Database error: ' + error.message);
+  console.error(error);
+  return;
+  }
   }
 
   document.getElementById('confirmation').textContent =
