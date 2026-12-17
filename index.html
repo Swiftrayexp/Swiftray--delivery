@@ -35,7 +35,7 @@ main{max-width:520px;margin:auto;padding:18px}
 .hero{text-align:center}
 .hero img{width:100%;border-radius:15px}
 h1{color:#0756b5}
-p{line-height:1.6}
+p{line-height:1.6;white-space:pre-line}
 button{
  width:100%;
  padding:15px;
@@ -63,6 +63,12 @@ input,select,textarea{
  font-size:15px;
 }
 label{font-weight:bold}
+.order-card{
+ background:#f2f7ff;
+ padding:15px;
+ border-radius:12px;
+ margin-top:15px;
+}
 footer{text-align:center;padding:25px;color:#61758f;font-size:13px}
 </style>
 </head>
@@ -76,15 +82,18 @@ footer{text-align:center;padding:25px;color:#61758f;font-size:13px}
 
 <main>
 
+<!-- WELCOME PAGE -->
 <section id="home" class="screen active">
  <div class="hero">
   <img src="swiftray-rider.png" alt="SWIFTRAY delivery rider">
   <h1>Your Order, Our Priority</h1>
   <p>Welcome to SWIFTRAY. We deliver your packages safely and reliably.</p>
   <button type="button" onclick="showScreen('order')">GET STARTED</button>
+  <button type="button" class="secondary" onclick="showScreen('adminLogin')">ADMIN LOGIN</button>
  </div>
 </section>
 
+<!-- CUSTOMER ORDER PAGE -->
 <section id="order" class="screen">
  <div class="card">
   <h1>Place Your Order</h1>
@@ -126,6 +135,40 @@ footer{text-align:center;padding:25px;color:#61758f;font-size:13px}
  </div>
 </section>
 
+<!-- ADMIN LOGIN -->
+<section id="adminLogin" class="screen">
+ <div class="card">
+  <h1>SWIFTRAY Admin</h1>
+  <p>Ray's secure dashboard login.</p>
+
+  <label>Email Address</label>
+  <input id="adminEmail" type="email" placeholder="Ray's email">
+
+  <label>Password</label>
+  <input id="adminPassword" type="password" placeholder="Enter password">
+
+  <button type="button" onclick="adminLogin()">LOGIN</button>
+  <button type="button" class="secondary" onclick="showScreen('home')">BACK</button>
+ </div>
+</section>
+
+<!-- ADMIN DASHBOARD -->
+<section id="adminDashboard" class="screen">
+ <div class="card">
+  <h1>Ray's Dashboard</h1>
+  <p>Incoming SWIFTRAY orders</p>
+
+  <button type="button" onclick="loadOrders()">REFRESH ORDERS</button>
+
+  <div id="ordersList">
+   <p>Orders will appear here.</p>
+  </div>
+
+  <button type="button" class="secondary" onclick="adminLogout()">LOG OUT</button>
+ </div>
+</section>
+
+<!-- ORDER CONFIRMATION -->
 <section id="tracking" class="screen">
  <div class="card">
   <h1>Order Confirmation</h1>
@@ -147,11 +190,14 @@ footer{text-align:center;padding:25px;color:#61758f;font-size:13px}
 const SUPABASE_URL = "https://esbeloybbijlijfdewzk.supabase.co";
 const SUPABASE_KEY = "sb_publishable_070ehk-pNyPxGUuYJEIXog_p90LvDqf";
 
+const RAY_USER_ID = "da34db01-1cff-4564-99fc-1ed942e45aa2";
+
 const supabaseClient = window.supabase.createClient(
  SUPABASE_URL,
  SUPABASE_KEY
 );
 
+// SCREEN NAVIGATION
 function showScreen(id){
  document.querySelectorAll('.screen').forEach(function(screen){
   screen.classList.remove('active');
@@ -165,6 +211,7 @@ function showScreen(id){
  }
 }
 
+// GPS
 function getGPS(field){
  if(!navigator.geolocation){
   alert("GPS is not supported by this browser.");
@@ -186,6 +233,7 @@ function getGPS(field){
  );
 }
 
+// CUSTOMER ORDER SUBMISSION
 document.getElementById('orderForm').addEventListener(
  'submit',
  async function(e){
@@ -242,6 +290,132 @@ document.getElementById('orderForm').addEventListener(
   }
  }
 );
+
+// RAY ADMIN LOGIN
+async function adminLogin(){
+ const email = document.getElementById('adminEmail').value.trim();
+ const password = document.getElementById('adminPassword').value;
+
+ if(!email || !password){
+  alert('Enter your email and password.');
+  return;
+ }
+
+ const {data,error} = await supabaseClient.auth.signInWithPassword({
+  email:email,
+  password:password
+ });
+
+ if(error){
+  alert('Login failed: ' + error.message);
+  return;
+ }
+
+ if(data.user.id !== RAY_USER_ID){
+  await supabaseClient.auth.signOut();
+  alert('This account is not authorized.');
+  return;
+ }
+
+ document.getElementById('adminPassword').value = '';
+
+ showScreen('adminDashboard');
+ loadOrders();
+}
+
+// LOAD CUSTOMER ORDERS
+async function loadOrders(){
+ const list = document.getElementById('ordersList');
+ list.textContent = 'Loading orders...';
+
+ const {data,error} = await supabaseClient
+  .from('orders')
+  .select('id,tracking_number,customer_name,phone,pickup_address,delivery_address,package_description,payment_method,delivery_status,created_at')
+  .order('created_at',{ascending:false});
+
+ if(error){
+  list.textContent = 'Could not load orders: ' + error.message;
+  return;
+ }
+
+ list.innerHTML = '';
+
+ if(!data || data.length === 0){
+  list.textContent = 'No orders yet.';
+  return;
+ }
+
+ data.forEach(function(order){
+  const card = document.createElement('div');
+  card.className = 'order-card';
+
+  const details = document.createElement('p');
+  details.textContent =
+   'Reference: ' + order.tracking_number +
+   '\nCustomer: ' + order.customer_name +
+   '\nPhone: ' + order.phone +
+   '\nPickup: ' + order.pickup_address +
+   '\nDelivery: ' + order.delivery_address +
+   '\nPackage: ' + order.package_description +
+   '\nPayment: ' + order.payment_method +
+   '\nStatus: ' + order.delivery_status;
+
+  card.appendChild(details);
+
+  const status = document.createElement('select');
+
+  ['Pending','Accepted','Rejected','Picked Up','On the Way','Delivered']
+   .forEach(function(value){
+    const option = document.createElement('option');
+    option.value = value;
+    option.textContent = value;
+
+    if(value === order.delivery_status){
+     option.selected = true;
+    }
+
+    status.appendChild(option);
+   });
+
+  card.appendChild(status);
+
+  const update = document.createElement('button');
+  update.type = 'button';
+  update.textContent = 'UPDATE STATUS';
+
+  update.onclick = async function(){
+   update.disabled = true;
+
+   const {error} = await supabaseClient
+    .from('orders')
+    .update({
+     delivery_status:status.value,
+     updated_at:new Date().toISOString()
+    })
+    .eq('id',order.id);
+
+   update.disabled = false;
+
+   if(error){
+    alert('Update failed: ' + error.message);
+    return;
+   }
+
+   alert('Order status updated.');
+   loadOrders();
+  };
+
+  card.appendChild(update);
+  list.appendChild(card);
+ });
+}
+
+// ADMIN LOGOUT
+async function adminLogout(){
+ await supabaseClient.auth.signOut();
+ showScreen('home');
+}
+
 </script>
 
 </body>
