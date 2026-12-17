@@ -87,7 +87,7 @@ footer{text-align:center;background:#0754c7;color:white;padding:25px}
 <script>
 function startOrder(){
   document.getElementById('welcome').style.display = 'none';
-  document.getElementById('order').classList.remove('hidden');
+  document.getElementById('order').scrollIntoView({behavior:'smooth'});
   document.getElementById('order').scrollIntoView({behavior:'smooth'});
 }
 
