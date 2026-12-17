@@ -1,152 +1,223 @@
 
 <!DOCTYPE html>
 <html lang="en">
-<head><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SWIFTRAY | Delivery Made Easy</title>
+<title>SWIFTRAY Delivery</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f2f7ff;color:#12345a}
-header{background:#0754c7;color:white;text-align:center;padding:24px}
-.logo{font-size:32px;font-weight:bold;letter-spacing:3px}
-header p{margin-bottom:0}
-section{max-width:550px;margin:auto;padding:25px 18px}
-.hero{text-align:center;padding-top:35px}
-.hero img{width:100%;border-radius:18px;max-height:290px;object-fit:cover}
-h1{color:#0754c7}
-button{width:100%;padding:16px;background:#0754c7;color:white;border:0;border-radius:9px;font-size:16px;font-weight:bold;margin-top:12px}
-input,textarea,select{width:100%;padding:14px;margin:9px 0 16px;border:1px solid #cbd8e9;border-radius:8px;font-size:15px}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f2f7ff;
+ color:#12345b;
+}
+header{
+ background:#0756b5;
+ color:white;
+ padding:20px;
+ text-align:center;
+}
+.logo{
+ font-size:30px;
+ font-weight:bold;
+ letter-spacing:3px;
+}
+.tag{font-size:13px}
+main{max-width:520px;margin:auto;padding:18px}
+.screen{display:none}
+.screen.active{display:block}
+.hero{
+ text-align:center;
+ background:white;
+ padding:20px;
+ border-radius:18px;
+}
+.hero img{
+ width:100%;
+ border-radius:15px;
+}
+h1{color:#0756b5}
+p{line-height:1.6}
+button{
+ width:100%;
+ padding:15px;
+ border:0;
+ border-radius:10px;
+ background:#0756b5;
+ color:white;
+ font-size:16px;
+ font-weight:bold;
+ margin-top:12px;
+}
+.secondary{
+ background:white;
+ color:#0756b5;
+ border:2px solid #0756b5;
+}
+.card{
+ background:white;
+ padding:20px;
+ border-radius:15px;
+ margin-top:15px;
+}
+input,select,textarea{
+ width:100%;
+ padding:13px;
+ margin:8px 0 14px;
+ border:1px solid #b8cce5;
+ border-radius:8px;
+ font-size:15px;
+}
 label{font-weight:bold}
-.card{background:white;padding:22px;border-radius:16px;box-shadow:0 4px 18px #d9e5f5}
-.hidden{display:none}
-.status{background:#e9f2ff;padding:13px;border-radius:9px;margin:12px 0}
-footer{text-align:center;background:#0754c7;color:white;padding:25px}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#61758f;
+ font-size:13px;
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<div class="logo">SWIFTRAY</div>
-<p>FAST • SAFE • RELIABLE</p>
+ <div class="logo">SWIFTRAY</div>
+ <div class="tag">FAST • SAFE • RELIABLE DELIVERY</div>
 </header>
 
-<section id="welcome" class="hero">
-<img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=900" alt="Motorcycle delivery">
-<h1>Delivery Made Easy!</h1>
-<p>Send your packages safely and quickly with SWIFTRAY.</p>
-<button onclick="startOrder()">GET STARTED</button>
-</section
-  <section id="order" class="hidden">
-<div class="card">
-<h1>Place Your Order</h1>
-<form id="orderForm">
-<label>Full Name</label>
-<input id="name" required placeholder="Your full name">
+<main>
 
-<label>Phone Number</label>
-<input id="phone" type="tel" required placeholder="Your phone number">
-
-<label>Pickup Location</label>
-<input id="pickup" required placeholder="Enter pickup address">
-<button type="button" onclick="getGPS('pickup')">USE GPS FOR PICKUP</button>
-
-<label>Delivery Location</label>
-<input id="delivery" required placeholder="Enter delivery address">
-<button type="button" onclick="getGPS('delivery')">USE GPS FOR DELIVERY</button>
-
-<label>Package Description</label>
-<textarea id="item" required placeholder="What are you sending?"></textarea>
-
-<label>Payment Method</label>
-<select id="payment">
-<option>Cash</option>
-<option>Bank Transfer</option>
-</select>
-
-<button type="submit">PLACE ORDER</button>
-</form>
-</div>
+<!-- WELCOME SCREEN -->
+<section id="home" class="screen active">
+ <div class="hero">
+  <img src="swiftray-rider.png" alt="SWIFTRAY anime delivery rider">
+  <h1>Your Order, Our Priority</h1>
+  <p>Welcome to SWIFTRAY. We deliver your packages safely and reliably.</p>
+  <button onclick="showScreen('order')">GET STARTED</button>
+ </div>
 </section>
 
-<section id="tracking" class="hidden">
-<div class="card">
-<h1>Order Received!</h1>
-<p>Your tracking number:</p>
-<h2 id="orderNumber"></h2>
-<div class="status" id="orderStatus">Your order has been placed.</div>
-<p>Please save your tracking number.</p>
-</div>
+<!-- ORDER SCREEN -->
+<section id="order" class="screen">
+ <div class="card">
+  <h1>Place Your Order</h1>
+
+  <form id="orderForm">
+
+   <label>Full Name</label>
+   <input id="name" required placeholder="Enter your name">
+
+   <label>Phone Number</label>
+   <input id="phone" type="tel" required placeholder="Enter phone number">
+
+   <label>Pickup Address</label>
+   <input id="pickup" required placeholder="Enter pickup address">
+   <button type="button" class="secondary" onclick="getGPS('pickup')">
+    📍 USE MY GPS FOR PICKUP
+   </button>
+
+   <label>Delivery Address</label>
+   <input id="delivery" required placeholder="Enter delivery address">
+   <button type="button" class="secondary" onclick="getGPS('delivery')">
+    📍 USE MY GPS FOR DELIVERY
+   </button>
+
+   <label>Package Description</label>
+   <textarea id="item" required placeholder="What are we delivering?"></textarea>
+
+   <label>Payment Method</label>
+   <select id="payment" required>
+    <option value="">Choose payment</option>
+    <option>Cash</option>
+    <option>Bank Transfer</option>
+   </select>
+
+   <button type="submit">PLACE ORDER</button>
+  </form>
+
+  <button class="secondary" onclick="showScreen('home')">BACK</button>
+ </div>
 </section>
+
+<!-- TRACKING SCREEN -->
+<section id="tracking" class="screen">
+ <div class="card">
+  <h1>Order Confirmation</h1>
+  <p id="confirmation"></p>
+  <p id="orderStatus">Status: Order received.</p>
+  <button onclick="showScreen('home')">HOME</button>
+ </div>
+</section>
+
+</main>
 
 <footer>
-<strong>SWIFTRAY</strong>
-<p>Your trusted delivery partner.</p>
+ © SWIFTRAY Delivery. Fast • Safe • Reliable.
 </footer>
 
 <script>
-function startOrder(){
-  document.getElementById('welcome').style.display = 'none';
-  document.getElementById('order').scrollIntoView({behavior:'smooth'});
-  document.getElementById('order').scrollIntoView({behavior:'smooth'});
+
+// CHANGE BETWEEN SCREENS
+function showScreen(id){
+ document.querySelectorAll('.screen').forEach(function(s){
+  s.classList.remove('active');
+ });
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0,0);
 }
 
+// GPS FUNCTION
 function getGPS(field){
-if(!navigator.geolocation){
-alert('GPS is not supported. Enter your address manually.');
-return;
-}
-navigator.geolocation.getCurrentPosition(
-function(position){
-document.getElementById(field).value=
-position.coords.latitude+', '+position.coords.longitude;
-alert('GPS location captured successfully!');
-},
-function(){
-alert('GPS unavailable. Please enter your address manually.');
-}
-document.getElementById('orderForm').addEventListener('submit',async function(e){
-e.preventDefault();
-const order={
-number:'SW'+Date.now(),
-name:document.getElementById('name').value,
-phone:document.getElementById('phone').value,
-pickup:document.getElementById('pickup').value,
-delivery:document.getElementById('delivery').value,
-item:document.getElementById('item').value,
-payment:document.getElementById('payment').value,
-status:'Order placed - Waiting for acceptance'
-};
-const { data, error } = await supabaseClient
-  .from('orders')
-  .insert([{
-    tracking_number: order.number,
-    customer_name: order.name,
-    phone: order.phone,
-    pickup_address: order.pickup,
-    delivery_address: order.delivery,
-    package_description: order.item,
-    payment_method: order.payment
-  }])
-  .select();
-
-if (error) {
-  alert('Order failed: ' + error.message);
+ if(!navigator.geolocation){
+  alert("GPS is not supported by this browser.");
   return;
-}
-document.getElementById('orderNumber').textContent=order.number;
-document.getElementById('orderStatus').textContent=order.status;
-document.getElementById('order').classList.add('hidden');
-document.getElementById('tracking').classList.remove('hidden');
-window.scrollTo(0,0);
-});
-const SUPABASE_URL = "PASTE_YOUR_PROJECT_URL_HERE";
-const SUPABASE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+ }
 
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+ navigator.geolocation.getCurrentPosition(
+  function(position){
+   const lat=position.coords.latitude;
+   const lng=position.coords.longitude;
+
+   document.getElementById(field).value=
+    lat+", "+lng;
+   alert("GPS location captured successfully!");
+  },
+  function(error){
+   alert("Location unavailable. Please allow location access and try again.");
+  },
+  {
+   enableHighAccuracy:true,
+   timeout:15000,
+   maximumAge:0
+  }
+ );
+}
+
+// PLACE ORDER
+document.getElementById('orderForm').addEventListener('submit',function(e){
+ e.preventDefault();
+
+ const number='SW'+Date.now();
+
+ const name=document.getElementById('name').value;
+ const pickup=document.getElementById('pickup').value;
+ const delivery=document.getElementById('delivery').value;
+ const payment=document.getElementById('payment').value;
+
+ document.getElementById('confirmation').textContent=
+  'Thank you, '+name+'. Your order reference is '+number+
+  '. Pickup: '+pickup+'. Delivery: '+delivery+
+  '. Payment: '+payment+'.';
+
+ document.getElementById('orderStatus').textContent=
+  'Status: Order received. Awaiting confirmation.';
+
+ showScreen('tracking');
+});
+
 </script>
 </body>
 </html>
