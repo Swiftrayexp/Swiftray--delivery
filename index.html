@@ -284,8 +284,16 @@ document.getElementById('orderForm').addEventListener(
      payment_method:payment
     }]);
 
+   // DETAILED ORDER ERROR MESSAGE
    if(error){
-    alert('Order saving failed: ' + error.message);
+    alert(
+      'ORDER ERROR\n' +
+      'Message: ' + error.message +
+      '\nCode: ' + error.code +
+      '\nDetails: ' + error.details +
+      '\nHint: ' + error.hint
+    );
+    console.error(error);
     return;
    }
 
