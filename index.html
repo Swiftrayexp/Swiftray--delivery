@@ -40,11 +40,7 @@ header{
  align-items:center;
  gap:12px;
 }
-.logo{
- font-size:25px;
- font-weight:900;
- letter-spacing:3px;
-}
+.logo{font-size:25px;font-weight:900;letter-spacing:3px}
 .tagline{font-size:10px;letter-spacing:2px;margin-top:4px}
 .nav-label{
  font-size:12px;
@@ -69,12 +65,7 @@ main{max-width:1100px;margin:auto;padding:20px}
 }
 .hero h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:15px 0}
 .hero p{line-height:1.8;color:#e3efff}
-.hero img{
- width:100%;
- max-height:300px;
- object-fit:contain;
- border-radius:18px;
-}
+.hero img{width:100%;max-height:300px;object-fit:contain;border-radius:18px}
 .eyebrow{
  display:inline-block;
  background:#ffffff20;
@@ -177,11 +168,7 @@ textarea{min-height:90px;resize:vertical}
  gap:12px;
  margin:15px 0;
 }
-.stat{
- padding:17px;
- background:#f0f6ff;
- border-radius:13px;
-}
+.stat{padding:17px;background:#f0f6ff;border-radius:13px}
 .stat strong{display:block;font-size:25px;color:var(--blue)}
 .stat span{font-size:12px;color:var(--muted)}
 footer{
@@ -219,9 +206,7 @@ footer{
 
 <main>
 
-<!-- HOME -->
 <section id="home" class="screen active">
-
  <div class="hero">
   <div>
    <span class="eyebrow">YOUR TRUSTED DELIVERY PARTNER</span>
@@ -268,7 +253,6 @@ footer{
  </div>
 </section>
 
-<!-- ORDER -->
 <section id="order" class="screen">
  <div class="card">
   <h1>Book a Delivery</h1>
@@ -306,7 +290,6 @@ footer{
  </div>
 </section>
 
-<!-- CONFIRMATION -->
 <section id="tracking" class="screen">
  <div class="card">
   <h1>Order Received!</h1>
@@ -318,14 +301,13 @@ footer{
  </div>
 </section>
 
-<!-- CUSTOMER TRACKING -->
 <section id="trackOrder" class="screen">
  <div class="card">
   <h1>Track Your Delivery</h1>
   <p class="helper">Enter the tracking reference you received after placing your order.</p>
 
   <label>Tracking Reference</label>
-  <input id="trackingInput" placeholder="Example: SW123456789">
+  <input id="trackingInput" placeholder="Enter your tracking reference">
 
   <button class="btn full" id="trackButton" onclick="trackMyOrder()">CHECK DELIVERY STATUS</button>
 
@@ -334,7 +316,6 @@ footer{
  </div>
 </section>
 
-<!-- ADMIN LOGIN -->
 <section id="adminLogin" class="screen">
  <div class="card">
   <h1>Admin Login</h1>
@@ -351,7 +332,6 @@ footer{
  </div>
 </section>
 
-<!-- ADMIN DASHBOARD -->
 <section id="adminDashboard" class="screen">
  <div class="card wide">
   <h1>SWIFTRAY Dashboard</h1>
@@ -426,7 +406,12 @@ document.getElementById('orderForm').addEventListener('submit',async function(e)
  button.disabled = true;
  button.textContent = 'SUBMITTING ORDER...';
 
- const number = 'SW' + Date.now();
+ // NEW: Generate a much harder-to-guess tracking reference.
+ const randomPart = crypto.randomUUID()
+  .replace(/-/g, '')
+  .toUpperCase();
+
+ const number = 'SW' + randomPart;
 
  const name = document.getElementById('name').value.trim();
  const phone = document.getElementById('phone').value.trim();
