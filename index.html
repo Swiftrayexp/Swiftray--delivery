@@ -4,203 +4,377 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SWIFTRAY Delivery</title>
+<meta name="theme-color" content="#0756b5">
+<title>SWIFTRAY | Delivery Made Easy</title>
 
 <style>
 *{box-sizing:border-box}
+:root{
+ --blue:#0756b5;
+ --dark:#07366f;
+ --light:#edf5ff;
+ --white:#fff;
+ --text:#183452;
+ --muted:#71839b;
+ --border:#dce8f5;
+ --shadow:0 12px 35px rgba(7,54,111,.09);
+}
 body{
  margin:0;
  font-family:Arial,sans-serif;
- background:#f2f7ff;
- color:#12345b;
+ background:#f5f8fd;
+ color:var(--text);
 }
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
 header{
- background:#0756b5;
+ background:linear-gradient(120deg,#06418c,#0875df);
  color:white;
- padding:22px;
- text-align:center;
+ padding:18px 20px;
 }
-.logo{font-size:30px;font-weight:bold;letter-spacing:3px}
-.tag{font-size:13px;margin-top:5px}
-main{max-width:520px;margin:auto;padding:18px}
+.nav{
+ max-width:1100px;
+ margin:auto;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+}
+.logo{
+ font-size:25px;
+ font-weight:900;
+ letter-spacing:3px;
+}
+.tagline{font-size:10px;letter-spacing:2px;margin-top:4px}
+.nav-label{
+ font-size:12px;
+ background:#ffffff20;
+ padding:10px 13px;
+ border-radius:30px;
+}
+main{max-width:1100px;margin:auto;padding:20px}
 .screen{display:none}
 .screen.active{display:block}
-.hero,.card{
- background:white;
- padding:22px;
- border-radius:18px;
- box-shadow:0 4px 15px rgba(0,0,0,.07);
- margin-top:15px;
-}
-.hero{text-align:center}
-.hero img{width:100%;border-radius:15px}
-h1{color:#0756b5}
-p{line-height:1.6;white-space:pre-line}
-button{
- width:100%;
- padding:15px;
- border:0;
- border-radius:10px;
- background:#0756b5;
+.hero{
+ margin-top:20px;
+ background:linear-gradient(130deg,#063e88,#0877e6);
  color:white;
- font-size:16px;
+ border-radius:25px;
+ padding:35px 25px;
+ display:grid;
+ grid-template-columns:1.2fr .8fr;
+ gap:20px;
+ align-items:center;
+ box-shadow:var(--shadow);
+}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:15px 0}
+.hero p{line-height:1.8;color:#e3efff}
+.hero img{
+ width:100%;
+ max-height:300px;
+ object-fit:contain;
+ border-radius:18px;
+}
+.eyebrow{
+ display:inline-block;
+ background:#ffffff20;
+ padding:8px 12px;
+ border-radius:30px;
+ font-size:12px;
+ letter-spacing:1px;
+}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{
+ border:0;
+ border-radius:11px;
+ padding:14px 19px;
  font-weight:bold;
- margin-top:12px;
- cursor:pointer;
+ background:var(--blue);
+ color:white;
 }
-button:disabled{opacity:.6}
-.secondary{
+.btn.white{background:white;color:var(--blue)}
+.btn.outline{background:white;color:var(--blue);border:1px solid var(--border)}
+.btn.full{width:100%;margin-top:12px}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.features{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:14px;
+ margin-top:18px;
+}
+.feature,.card{
  background:white;
- color:#0756b5;
- border:2px solid #0756b5;
+ border:1px solid var(--border);
+ border-radius:18px;
+ padding:20px;
+ box-shadow:var(--shadow);
 }
+.feature-icon{
+ width:42px;height:42px;
+ display:grid;place-items:center;
+ border-radius:12px;
+ background:var(--light);
+ font-size:21px;
+}
+.feature h3{margin:13px 0 6px;font-size:16px}
+.feature p{color:var(--muted);font-size:13px;line-height:1.6}
+.section-title{margin:28px 0 12px}
+.section-title h2{color:var(--dark);margin:0 0 6px}
+.section-title p{color:var(--muted);margin:0;font-size:14px}
+.card{max-width:650px;margin:20px auto}
+.card.wide{max-width:100%}
+h1,h2,h3{color:var(--dark)}
+.card h1{margin-top:0}
+label{display:block;font-weight:bold;font-size:13px;margin-top:14px}
 input,select,textarea{
  width:100%;
  padding:14px;
- margin:8px 0 15px;
- border:1px solid #b8cce5;
- border-radius:8px;
- font-size:15px;
+ margin-top:7px;
+ border:1px solid var(--border);
+ border-radius:10px;
+ background:#fbfdff;
+ color:var(--text);
+ outline:none;
 }
-label{font-weight:bold}
+input:focus,select:focus,textarea:focus{
+ border-color:var(--blue);
+ box-shadow:0 0 0 3px #0756b51a;
+}
+textarea{min-height:90px;resize:vertical}
+.helper{font-size:12px;color:var(--muted);line-height:1.6}
+.secondary-action{
+ width:100%;
+ padding:11px;
+ margin-top:8px;
+ background:var(--light);
+ color:var(--blue);
+ border:1px solid var(--border);
+ border-radius:9px;
+ font-weight:bold;
+}
+.back{margin-top:12px}
 .order-card{
- background:#f2f7ff;
- padding:15px;
- border-radius:12px;
- margin-top:15px;
+ padding:17px;
+ border:1px solid var(--border);
+ background:#f8fbff;
+ border-radius:13px;
+ margin-top:13px;
+ overflow-wrap:anywhere;
 }
-footer{text-align:center;padding:25px;color:#61758f;font-size:13px}
+.order-card p{white-space:pre-line;line-height:1.8;font-size:13px}
+.status-pill{
+ display:inline-block;
+ padding:7px 12px;
+ background:#e4f0ff;
+ color:#0756b5;
+ border-radius:30px;
+ font-size:12px;
+ font-weight:bold;
+}
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:12px;
+ margin:15px 0;
+}
+.stat{
+ padding:17px;
+ background:#f0f6ff;
+ border-radius:13px;
+}
+.stat strong{display:block;font-size:25px;color:var(--blue)}
+.stat span{font-size:12px;color:var(--muted)}
+footer{
+ margin-top:35px;
+ padding:25px 15px;
+ background:#07366f;
+ color:white;
+ text-align:center;
+ font-size:13px;
+ line-height:1.8;
+}
+.empty{text-align:center;padding:25px;color:var(--muted)}
+@media(max-width:700px){
+ .hero{grid-template-columns:1fr;padding:25px 20px}
+ .hero img{max-height:190px}
+ .features{grid-template-columns:1fr}
+ .stats{grid-template-columns:1fr 1fr}
+ main{padding:13px}
+ .nav-label{font-size:10px}
+}
 </style>
 </head>
 
 <body>
 
 <header>
- <div class="logo">SWIFTRAY</div>
- <div class="tag">FAST • SAFE • RELIABLE DELIVERY</div>
+ <div class="nav">
+  <div>
+   <div class="logo">SWIFTRAY</div>
+   <div class="tagline">FAST • SAFE • RELIABLE</div>
+  </div>
+  <div class="nav-label">DELIVERY SERVICES</div>
+ </div>
 </header>
 
 <main>
 
-<!-- WELCOME PAGE -->
+<!-- HOME -->
 <section id="home" class="screen active">
+
  <div class="hero">
-  <img src="swiftray-rider.png" alt="SWIFTRAY delivery rider">
-  <h1>Your Order, Our Priority</h1>
-  <p>Welcome to SWIFTRAY. We deliver your packages safely and reliably.</p>
-  <button type="button" onclick="showScreen('order')">GET STARTED</button>
-  <button type="button" class="secondary" onclick="showScreen('trackOrder')">TRACK MY ORDER</button>
-  <button type="button" class="secondary" onclick="showScreen('adminLogin')">ADMIN LOGIN</button>
+  <div>
+   <span class="eyebrow">YOUR TRUSTED DELIVERY PARTNER</span>
+   <h1>Delivery made simple, fast and reliable.</h1>
+   <p>From pickup to your doorstep, SWIFTRAY helps you send packages with confidence.</p>
+   <div class="actions">
+    <button class="btn white" onclick="showScreen('order')">BOOK A DELIVERY →</button>
+    <button class="btn outline" onclick="showScreen('trackOrder')">TRACK ORDER</button>
+   </div>
+  </div>
+  <div>
+   <img src="swiftray-rider.png" alt="SWIFTRAY delivery rider">
+  </div>
+ </div>
+
+ <div class="section-title">
+  <h2>Why choose SWIFTRAY?</h2>
+  <p>Simple delivery services you can rely on.</p>
+ </div>
+
+ <div class="features">
+  <div class="feature">
+   <div class="feature-icon">🚀</div>
+   <h3>Fast Delivery</h3>
+   <p>We aim to get your packages to their destination efficiently.</p>
+  </div>
+  <div class="feature">
+   <div class="feature-icon">📦</div>
+   <h3>Careful Handling</h3>
+   <p>Your package details help us handle every delivery properly.</p>
+  </div>
+  <div class="feature">
+   <div class="feature-icon">📍</div>
+   <h3>Order Tracking</h3>
+   <p>Check your delivery progress using your tracking reference.</p>
+  </div>
+ </div>
+
+ <div class="section-title">
+  <h2>Ready to send a package?</h2>
+  <p>Book your delivery in a few simple steps.</p>
+  <button class="btn full" onclick="showScreen('order')">PLACE AN ORDER</button>
+  <button class="btn outline full" onclick="showScreen('adminLogin')">ADMIN LOGIN</button>
  </div>
 </section>
 
-<!-- CUSTOMER ORDER PAGE -->
+<!-- ORDER -->
 <section id="order" class="screen">
  <div class="card">
-  <h1>Place Your Order</h1>
+  <h1>Book a Delivery</h1>
+  <p class="helper">Enter your details correctly so your delivery can be processed.</p>
 
   <form id="orderForm">
-
    <label>Full Name</label>
-   <input id="name" required placeholder="Enter your name">
+   <input id="name" required placeholder="Your full name">
 
    <label>Phone Number</label>
-   <input id="phone" type="tel" required placeholder="Enter phone number">
+   <input id="phone" type="tel" required placeholder="Your phone number">
 
    <label>Pickup Address</label>
-   <input id="pickup" required placeholder="Enter pickup address">
-   <button type="button" class="secondary" onclick="getGPS('pickup')">
-    📍 USE MY GPS FOR PICKUP
-   </button>
+   <input id="pickup" required placeholder="Where should we collect the package?">
+   <button type="button" class="secondary-action" onclick="getGPS('pickup')">📍 USE GPS FOR PICKUP</button>
 
    <label>Delivery Address</label>
-   <input id="delivery" required placeholder="Enter delivery address">
-   <button type="button" class="secondary" onclick="getGPS('delivery')">
-    📍 USE MY GPS FOR DELIVERY
-   </button>
+   <input id="delivery" required placeholder="Where should we deliver it?">
+   <button type="button" class="secondary-action" onclick="getGPS('delivery')">📍 USE GPS FOR DELIVERY</button>
 
    <label>Package Description</label>
-   <textarea id="item" required placeholder="What are we delivering?"></textarea>
+   <textarea id="item" required placeholder="Describe the package"></textarea>
 
    <label>Payment Method</label>
    <select id="payment" required>
-    <option value="">Choose payment</option>
+    <option value="">Choose payment method</option>
     <option value="Cash">Cash</option>
     <option value="Bank Transfer">Bank Transfer</option>
    </select>
 
-   <button type="submit" id="submitButton">PLACE ORDER</button>
+   <button class="btn full" type="submit" id="submitButton">CONFIRM DELIVERY ORDER</button>
   </form>
 
-  <button type="button" class="secondary" onclick="showScreen('home')">BACK</button>
+  <button class="btn outline full back" onclick="showScreen('home')">BACK HOME</button>
+ </div>
+</section>
+
+<!-- CONFIRMATION -->
+<section id="tracking" class="screen">
+ <div class="card">
+  <h1>Order Received!</h1>
+  <p id="confirmation"></p>
+  <p id="orderStatus"></p>
+  <p class="helper">Keep your tracking reference safe. You will need it to check your delivery progress.</p>
+  <button class="btn full" onclick="showScreen('trackOrder')">TRACK MY ORDER</button>
+  <button class="btn outline full" onclick="showScreen('home')">BACK HOME</button>
+ </div>
+</section>
+
+<!-- CUSTOMER TRACKING -->
+<section id="trackOrder" class="screen">
+ <div class="card">
+  <h1>Track Your Delivery</h1>
+  <p class="helper">Enter the tracking reference you received after placing your order.</p>
+
+  <label>Tracking Reference</label>
+  <input id="trackingInput" placeholder="Example: SW123456789">
+
+  <button class="btn full" id="trackButton" onclick="trackMyOrder()">CHECK DELIVERY STATUS</button>
+
+  <div id="trackingResult"></div>
+  <button class="btn outline full" onclick="showScreen('home')">BACK HOME</button>
  </div>
 </section>
 
 <!-- ADMIN LOGIN -->
 <section id="adminLogin" class="screen">
  <div class="card">
-  <h1>SWIFTRAY Admin</h1>
-  <p>Ray's secure dashboard login.</p>
+  <h1>Admin Login</h1>
+  <p class="helper">Authorized SWIFTRAY administrator access.</p>
 
   <label>Email Address</label>
-  <input id="adminEmail" type="email" placeholder="Ray's email">
+  <input id="adminEmail" type="email" placeholder="Enter admin email">
 
   <label>Password</label>
   <input id="adminPassword" type="password" placeholder="Enter password">
 
-  <button type="button" onclick="adminLogin()">LOGIN</button>
-  <button type="button" class="secondary" onclick="showScreen('home')">BACK</button>
+  <button class="btn full" onclick="adminLogin()">LOGIN TO DASHBOARD</button>
+  <button class="btn outline full" onclick="showScreen('home')">BACK HOME</button>
  </div>
 </section>
 
 <!-- ADMIN DASHBOARD -->
 <section id="adminDashboard" class="screen">
- <div class="card">
-  <h1>Ray's Dashboard</h1>
-  <p>Incoming SWIFTRAY orders</p>
+ <div class="card wide">
+  <h1>SWIFTRAY Dashboard</h1>
+  <p class="helper">Manage incoming customer deliveries.</p>
 
-  <button type="button" onclick="loadOrders()">REFRESH ORDERS</button>
-
-  <div id="ordersList">
-   <p>Orders will appear here.</p>
+  <div class="stats">
+   <div class="stat"><strong id="totalOrders">0</strong><span>Total orders</span></div>
+   <div class="stat"><strong id="pendingOrders">0</strong><span>Pending orders</span></div>
+   <div class="stat"><strong id="deliveredOrders">0</strong><span>Delivered</span></div>
   </div>
 
-  <button type="button" class="secondary" onclick="adminLogout()">LOG OUT</button>
- </div>
-</section>
-
-<!-- CUSTOMER ORDER TRACKING -->
-<section id="trackOrder" class="screen">
- <div class="card">
-  <h1>Track Your Order</h1>
-  <p>Enter your SWIFTRAY tracking reference to check your delivery status.</p>
-
-  <label>Tracking Reference</label>
-  <input id="trackingInput" placeholder="Example: SW123456789">
-
-  <button type="button" id="trackButton" onclick="trackMyOrder()">CHECK ORDER STATUS</button>
-
-  <div id="trackingResult"></div>
-
-  <button type="button" class="secondary" onclick="showScreen('home')">BACK HOME</button>
- </div>
-</section>
-
-<!-- ORDER CONFIRMATION -->
-<section id="tracking" class="screen">
- <div class="card">
-  <h1>Order Confirmation</h1>
-  <p id="confirmation"></p>
-  <p id="orderStatus"></p>
-  <button type="button" onclick="showScreen('home')">HOME</button>
-  <button type="button" class="secondary" onclick="showScreen('trackOrder')">TRACK MY ORDER</button>
+  <button class="btn full" onclick="loadOrders()">↻ REFRESH ORDERS</button>
+  <div id="ordersList"><div class="empty">Orders will appear here.</div></div>
+  <button class="btn outline full" onclick="adminLogout()">LOG OUT</button>
  </div>
 </section>
 
 </main>
 
 <footer>
- © SWIFTRAY Delivery. Fast • Safe • Reliable.
+ <strong>SWIFTRAY DELIVERY</strong><br>
+ Fast • Safe • Reliable Delivery<br>
+ © 2026 SWIFTRAY. All rights reserved.
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -208,7 +382,6 @@ footer{text-align:center;padding:25px;color:#61758f;font-size:13px}
 <script>
 const SUPABASE_URL = "https://esbeloybbijlijfdewzk.supabase.co";
 const SUPABASE_KEY = "sb_publishable_070ehk-pNyPxGUuYJEIXog_p90LvDqf";
-
 const RAY_USER_ID = "da34db01-1cff-4564-99fc-1ed942e45aa2";
 
 const supabaseClient = window.supabase.createClient(
@@ -216,34 +389,27 @@ const supabaseClient = window.supabase.createClient(
  SUPABASE_KEY
 );
 
-// SCREEN NAVIGATION
 function showScreen(id){
  document.querySelectorAll('.screen').forEach(function(screen){
   screen.classList.remove('active');
  });
-
- const selectedScreen = document.getElementById(id);
-
- if(selectedScreen){
-  selectedScreen.classList.add('active');
+ const selected = document.getElementById(id);
+ if(selected){
+  selected.classList.add('active');
   window.scrollTo(0,0);
  }
 }
 
-// GPS
 function getGPS(field){
  if(!navigator.geolocation){
   alert("GPS is not supported by this browser.");
   return;
  }
-
  navigator.geolocation.getCurrentPosition(
   function(position){
    document.getElementById(field).value =
-    position.coords.latitude + ", " +
-    position.coords.longitude;
-
-   alert("GPS location captured successfully!");
+    position.coords.latitude + ", " + position.coords.longitude;
+   alert("GPS location captured successfully.");
   },
   function(){
    alert("Location unavailable. Please allow location access.");
@@ -253,72 +419,64 @@ function getGPS(field){
 }
 
 // CUSTOMER ORDER SUBMISSION
-document.getElementById('orderForm').addEventListener(
- 'submit',
- async function(e){
-  e.preventDefault();
+document.getElementById('orderForm').addEventListener('submit',async function(e){
+ e.preventDefault();
 
-  const button = document.getElementById('submitButton');
-  button.disabled = true;
-  button.textContent = 'SENDING ORDER...';
+ const button = document.getElementById('submitButton');
+ button.disabled = true;
+ button.textContent = 'SUBMITTING ORDER...';
 
-  const number = 'SW' + Date.now();
+ const number = 'SW' + Date.now();
 
-  const name = document.getElementById('name').value.trim();
-  const phone = document.getElementById('phone').value.trim();
-  const pickup = document.getElementById('pickup').value.trim();
-  const delivery = document.getElementById('delivery').value.trim();
-  const item = document.getElementById('item').value.trim();
-  const payment = document.getElementById('payment').value;
+ const name = document.getElementById('name').value.trim();
+ const phone = document.getElementById('phone').value.trim();
+ const pickup = document.getElementById('pickup').value.trim();
+ const delivery = document.getElementById('delivery').value.trim();
+ const item = document.getElementById('item').value.trim();
+ const payment = document.getElementById('payment').value;
 
-  try{
-   const {error} = await supabaseClient
-    .from('orders')
-    .insert([{
-     tracking_number:number,
-     customer_name:name,
-     phone:phone,
-     pickup_address:pickup,
-     delivery_address:delivery,
-     package_description:item,
-     payment_method:payment
-    }]);
+ try{
+  const {error} = await supabaseClient.from('orders').insert([{
+   tracking_number:number,
+   customer_name:name,
+   phone:phone,
+   pickup_address:pickup,
+   delivery_address:delivery,
+   package_description:item,
+   payment_method:payment
+  }]);
 
-   // DETAILED ORDER ERROR MESSAGE
-   if(error){
-    alert(
-      'ORDER ERROR\n' +
-      'Message: ' + error.message +
-      '\nCode: ' + error.code +
-      '\nDetails: ' + error.details +
-      '\nHint: ' + error.hint
-    );
-    console.error(error);
-    return;
-   }
-
-   document.getElementById('confirmation').textContent =
-    'Thank you, ' + name +
-    '. Your order reference is ' + number + '.';
-
-   document.getElementById('orderStatus').textContent =
-    'Status: Order received. Awaiting confirmation.';
-
-   document.getElementById('orderForm').reset();
-   showScreen('tracking');
-
-  }catch(error){
-   alert('Connection problem. Please try again.');
+  if(error){
+   alert(
+    'ORDER ERROR\n' +
+    'Message: ' + error.message +
+    '\nCode: ' + error.code +
+    '\nDetails: ' + error.details +
+    '\nHint: ' + error.hint
+   );
    console.error(error);
-
-  }finally{
-   button.disabled = false;
-   button.textContent = 'PLACE ORDER';
+   return;
   }
- }
-);
 
-// RAY ADMIN LOGIN
+  document.getElementById('confirmation').textContent =
+   'Thank you, ' + name + '. Your order reference is ' + number + '.';
+
+  document.getElementById('orderStatus').textContent =
+   'Status: Order received. Awaiting confirmation.';
+
+  document.getElementById('orderForm').reset();
+  showScreen('tracking');
+
+ }catch(error){
+  alert('Connection problem. Please try again.');
+  console.error(error);
+ }finally{
+  button.disabled = false;
+  button.textContent = 'CONFIRM DELIVERY ORDER';
+ }
+});
+
+// ADMIN LOGIN
 async function adminLogin(){
  const email = document.getElementById('adminEmail').value.trim();
  const password = document.getElementById('adminPassword').value;
@@ -338,19 +496,18 @@ async function adminLogin(){
   return;
  }
 
- if(data.user.id !== RAY_USER_ID){
+ if(!data.user || data.user.id !== RAY_USER_ID){
   await supabaseClient.auth.signOut();
   alert('This account is not authorized.');
   return;
  }
 
  document.getElementById('adminPassword').value = '';
-
  showScreen('adminDashboard');
  loadOrders();
 }
 
-// LOAD CUSTOMER ORDERS
+// LOAD ORDERS
 async function loadOrders(){
  const list = document.getElementById('ordersList');
  list.textContent = 'Loading orders...';
@@ -365,14 +522,22 @@ async function loadOrders(){
   return;
  }
 
+ const orders = data || [];
+
+ document.getElementById('totalOrders').textContent = orders.length;
+ document.getElementById('pendingOrders').textContent =
+  orders.filter(o => o.delivery_status === 'Pending').length;
+ document.getElementById('deliveredOrders').textContent =
+  orders.filter(o => o.delivery_status === 'Delivered').length;
+
  list.innerHTML = '';
 
- if(!data || data.length === 0){
-  list.textContent = 'No orders yet.';
+ if(!orders.length){
+  list.innerHTML = '<div class="empty">No orders yet.</div>';
   return;
  }
 
- data.forEach(function(order){
+ orders.forEach(function(order){
   const card = document.createElement('div');
   card.className = 'order-card';
 
@@ -387,28 +552,23 @@ async function loadOrders(){
    '\nPayment: ' + order.payment_method +
    '\nStatus: ' + order.delivery_status;
 
-  card.appendChild(details);
+  const badge = document.createElement('span');
+  badge.className = 'status-pill';
+  badge.textContent = order.delivery_status || 'Pending';
 
   const status = document.createElement('select');
 
-  ['Pending','Accepted','Rejected','Picked Up','On the Way','Delivered']
-   .forEach(function(value){
-    const option = document.createElement('option');
-    option.value = value;
-    option.textContent = value;
-
-    if(value === order.delivery_status){
-     option.selected = true;
-    }
-
-    status.appendChild(option);
-   });
-
-  card.appendChild(status);
+  ['Pending','Accepted','Rejected','Picked Up','On the Way','Delivered'].forEach(function(value){
+   const option = document.createElement('option');
+   option.value = value;
+   option.textContent = value;
+   if(value === order.delivery_status) option.selected = true;
+   status.appendChild(option);
+  });
 
   const update = document.createElement('button');
-  update.type = 'button';
-  update.textContent = 'UPDATE STATUS';
+  update.className = 'btn full';
+  update.textContent = 'UPDATE ORDER STATUS';
 
   update.onclick = async function(){
    update.disabled = true;
@@ -428,16 +588,19 @@ async function loadOrders(){
     return;
    }
 
-   alert('Order status updated.');
+   alert('Order status updated successfully.');
    loadOrders();
   };
 
+  card.appendChild(badge);
+  card.appendChild(details);
+  card.appendChild(status);
   card.appendChild(update);
   list.appendChild(card);
  });
 }
 
-// CUSTOMER TRACKING FUNCTION
+// CUSTOMER TRACKING
 async function trackMyOrder(){
  const reference = document.getElementById('trackingInput').value.trim();
  const result = document.getElementById('trackingResult');
@@ -465,14 +628,18 @@ async function trackMyOrder(){
   }
 
   if(!data || data.length === 0){
-   result.textContent = 'No order found. Please check your reference.';
+   result.textContent = 'No order found. Check your reference.';
    return;
   }
 
   const order = data[0];
+  result.innerHTML = '';
+
+  const card = document.createElement('div');
+  card.className = 'order-card';
 
   const heading = document.createElement('h3');
-  heading.textContent = 'Your Delivery Status';
+  heading.textContent = 'Delivery Status';
 
   const status = document.createElement('p');
   status.textContent = 'Status: ' + order.delivery_status;
@@ -482,15 +649,15 @@ async function trackMyOrder(){
    ? 'Last updated: ' + new Date(order.updated_at).toLocaleString()
    : '';
 
-  result.replaceChildren(heading,status,updated);
+  card.append(heading,status,updated);
+  result.appendChild(card);
 
  }catch(error){
   result.textContent = 'Connection problem. Please try again.';
   console.error(error);
-
  }finally{
   button.disabled = false;
-  button.textContent = 'CHECK ORDER STATUS';
+  button.textContent = 'CHECK DELIVERY STATUS';
  }
 }
 
@@ -499,7 +666,6 @@ async function adminLogout(){
  await supabaseClient.auth.signOut();
  showScreen('home');
 }
-
 </script>
 
 </body>
