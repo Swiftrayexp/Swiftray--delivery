@@ -260,21 +260,23 @@ footer{
 
   <form id="orderForm">
    <label>Full Name</label>
-   <input id="name" required placeholder="Your full name">
+   <input id="name" maxlength="100" required placeholder="Your full name">
 
    <label>Phone Number</label>
-   <input id="phone" type="tel" required placeholder="Your phone number">
+   <input id="phone" type="tel" maxlength="25" required placeholder="Your phone number">
 
    <label>Pickup Address</label>
-   <input id="pickup" required placeholder="Where should we collect the package?">
+   <input id="pickup" maxlength="500" required placeholder="Where should we collect the package?">
    <button type="button" class="secondary-action" onclick="getGPS('pickup')">📍 USE GPS FOR PICKUP</button>
 
    <label>Delivery Address</label>
-   <input id="delivery" required placeholder="Where should we deliver it?">
+   <input id="delivery" maxlength="500" required placeholder="Where should we deliver it?">
    <button type="button" class="secondary-action" onclick="getGPS('delivery')">📍 USE GPS FOR DELIVERY</button>
 
+   <p class="helper">GPS adds coordinates and accuracy to the address. You can also enter a street name or landmark.</p>
+
    <label>Package Description</label>
-   <textarea id="item" required placeholder="Describe the package"></textarea>
+   <textarea id="item" maxlength="1000" required placeholder="Describe the package"></textarea>
 
    <label>Payment Method</label>
    <select id="payment" required>
@@ -344,6 +346,7 @@ footer{
   </div>
 
   <button class="btn full" onclick="loadOrders()">↻ REFRESH ORDERS</button>
+
   <div id="ordersList"><div class="empty">Orders will appear here.</div></div>
   <button class="btn outline full" onclick="adminLogout()">LOG OUT</button>
  </div>
@@ -373,45 +376,101 @@ function showScreen(id){
  document.querySelectorAll('.screen').forEach(function(screen){
   screen.classList.remove('active');
  });
+
  const selected = document.getElementById(id);
+
  if(selected){
   selected.classList.add('active');
   window.scrollTo(0,0);
  }
 }
 
+// IMPROVED GPS
 function getGPS(field){
  if(!navigator.geolocation){
   alert("GPS is not supported by this browser.");
   return;
  }
+
+ const input = document.getElementById(field);
+
+ if(!window.isSecureContext){
+  alert("GPS requires a secure website connection. Open the SWIFTRAY website using HTTPS.");
+  return;
+ }
+
+ const button = event && event.currentTarget;
+ if(button){
+  button.disabled = true;
+  button.textContent = "GETTING GPS LOCATION...";
+ }
+
  navigator.geolocation.getCurrentPosition(
   function(position){
-   document.getElementById(field).value =
-    position.coords.latitude + ", " + position.coords.longitude;
+   const latitude = position.coords.latitude;
+   const longitude = position.coords.longitude;
+   const accuracy = Math.round(position.coords.accuracy);
+
+   // Preserve the manually entered address or landmark.
+   let address = input.value.trim();
+
+   // Remove previously added GPS information before updating it.
+   address = address.replace(/\s*\|\s*GPS coordinates:.*$/i, '').trim();
+
+   const gpsText =
+    "GPS coordinates: " +
+    latitude.toFixed(6) + ", " +
+    longitude.toFixed(6) +
+    " (accuracy approximately " + accuracy + " metres)";
+
+   input.value = address
+    ? address + " | " + gpsText
+    : gpsText;
+
    alert("GPS location captured successfully.");
+   
+   if(button){
+    button.disabled = false;
+    button.textContent = field === "pickup"
+     ? "📍 USE GPS FOR PICKUP"
+     : "📍 USE GPS FOR DELIVERY";
+   }
   },
-  function(){
-   alert("Location unavailable. Please allow location access.");
+  function(error){
+   let message = "Location unavailable. Please try again.";
+
+   if(error.code === 1){
+    message = "Location permission was denied. Allow location access in your browser settings.";
+   }else if(error.code === 2){
+    message = "Your location could not be determined. Check that your phone's location is turned on.";
+   }else if(error.code === 3){
+    message = "GPS request timed out. Please try again.";
+   }
+
+   alert(message);
+
+   if(button){
+    button.disabled = false;
+    button.textContent = field === "pickup"
+     ? "📍 USE GPS FOR PICKUP"
+     : "📍 USE GPS FOR DELIVERY";
+   }
   },
-  {enableHighAccuracy:true,timeout:15000,maximumAge:0}
+  {
+   enableHighAccuracy:true,
+   timeout:20000,
+   maximumAge:0
+  }
  );
 }
 
-// CUSTOMER ORDER SUBMISSION
+// CUSTOMER ORDER SUBMISSION THROUGH EDGE FUNCTION
 document.getElementById('orderForm').addEventListener('submit',async function(e){
  e.preventDefault();
 
  const button = document.getElementById('submitButton');
  button.disabled = true;
  button.textContent = 'SUBMITTING ORDER...';
-
- // NEW: Generate a much harder-to-guess tracking reference.
- const randomPart = crypto.randomUUID()
-  .replace(/-/g, '')
-  .toUpperCase();
-
- const number = 'SW' + randomPart;
 
  const name = document.getElementById('name').value.trim();
  const phone = document.getElementById('phone').value.trim();
@@ -421,33 +480,41 @@ document.getElementById('orderForm').addEventListener('submit',async function(e)
  const payment = document.getElementById('payment').value;
 
  try{
-  const {error} = await supabaseClient.from('orders').insert([{
-   tracking_number:number,
-   customer_name:name,
-   phone:phone,
-   pickup_address:pickup,
-   delivery_address:delivery,
-   package_description:item,
-   payment_method:payment
-  }]);
+  const {data,error} = await supabaseClient.functions.invoke(
+   'place-order',
+   {
+    body:{
+     customer_name:name,
+     phone:phone,
+     pickup_address:pickup,
+     delivery_address:delivery,
+     package_description:item,
+     payment_method:payment
+    }
+   }
+  );
 
   if(error){
-   alert(
-    'ORDER ERROR\n' +
-    'Message: ' + error.message +
-    '\nCode: ' + error.code +
-    '\nDetails: ' + error.details +
-    '\nHint: ' + error.hint
-   );
-   console.error(error);
+   console.error("Order submission error:",error);
+   alert("ORDER ERROR\n" + error.message);
    return;
   }
 
+  if(!data || !data.success || !data.tracking_number){
+   console.error("Unexpected response:",data);
+   alert("The order could not be confirmed. Please try again.");
+   return;
+  }
+
+  const trackingNumber = data.tracking_number;
+
   document.getElementById('confirmation').textContent =
-   'Thank you, ' + name + '. Your order reference is ' + number + '.';
+   'Thank you, ' + name + '. Your order reference is ' + trackingNumber + '.';
 
   document.getElementById('orderStatus').textContent =
    'Status: Order received. Awaiting confirmation.';
+
+  document.getElementById('trackingInput').value = trackingNumber;
 
   document.getElementById('orderForm').reset();
   showScreen('tracking');
@@ -547,7 +614,9 @@ async function loadOrders(){
    const option = document.createElement('option');
    option.value = value;
    option.textContent = value;
+
    if(value === order.delivery_status) option.selected = true;
+
    status.appendChild(option);
   });
 
