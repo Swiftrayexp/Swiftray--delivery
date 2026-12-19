@@ -411,10 +411,8 @@ function getGPS(field){
    const longitude = position.coords.longitude;
    const accuracy = Math.round(position.coords.accuracy);
 
-   // Preserve the manually entered address or landmark.
    let address = input.value.trim();
 
-   // Remove previously added GPS information before updating it.
    address = address.replace(/\s*\|\s*GPS coordinates:.*$/i, '').trim();
 
    const gpsText =
@@ -428,7 +426,7 @@ function getGPS(field){
     : gpsText;
 
    alert("GPS location captured successfully.");
-   
+
    if(button){
     button.disabled = false;
     button.textContent = field === "pickup"
@@ -481,7 +479,7 @@ document.getElementById('orderForm').addEventListener('submit',async function(e)
 
  try{
   const {data,error} = await supabaseClient.functions.invoke(
-   'place-order',
+   'place-order--',
    {
     body:{
      customer_name:name,
