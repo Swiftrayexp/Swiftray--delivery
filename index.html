@@ -63,7 +63,7 @@ main{max-width:1100px;margin:auto;padding:20px}
  align-items:center;
  box-shadow:var(--shadow);
 }
-.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:15px 0}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:15px 0;color:white}
 .hero p{line-height:1.8;color:#e3efff}
 .hero img{width:100%;max-height:300px;object-fit:contain;border-radius:18px}
 .eyebrow{
@@ -206,6 +206,7 @@ footer{
 
 <main>
 
+<!-- HOME PAGE -->
 <section id="home" class="screen active">
  <div class="hero">
   <div>
@@ -253,6 +254,7 @@ footer{
  </div>
 </section>
 
+<!-- ORDER PAGE -->
 <section id="order" class="screen">
  <div class="card">
   <h1>Book a Delivery</h1>
@@ -267,11 +269,11 @@ footer{
 
    <label>Pickup Address</label>
    <input id="pickup" maxlength="500" required placeholder="Where should we collect the package?">
-   <button type="button" class="secondary-action" onclick="getGPS('pickup')">📍 USE GPS FOR PICKUP</button>
+   <button type="button" class="secondary-action" onclick="getGPS('pickup',this)">📍 USE GPS FOR PICKUP</button>
 
    <label>Delivery Address</label>
    <input id="delivery" maxlength="500" required placeholder="Where should we deliver it?">
-   <button type="button" class="secondary-action" onclick="getGPS('delivery')">📍 USE GPS FOR DELIVERY</button>
+   <button type="button" class="secondary-action" onclick="getGPS('delivery',this)">📍 USE GPS FOR DELIVERY</button>
 
    <p class="helper">GPS adds coordinates and accuracy to the address. You can also enter a street name or landmark.</p>
 
@@ -292,6 +294,7 @@ footer{
  </div>
 </section>
 
+<!-- ORDER CONFIRMATION -->
 <section id="tracking" class="screen">
  <div class="card">
   <h1>Order Received!</h1>
@@ -303,6 +306,7 @@ footer{
  </div>
 </section>
 
+<!-- CUSTOMER TRACKING -->
 <section id="trackOrder" class="screen">
  <div class="card">
   <h1>Track Your Delivery</h1>
@@ -318,6 +322,7 @@ footer{
  </div>
 </section>
 
+<!-- ADMIN LOGIN -->
 <section id="adminLogin" class="screen">
  <div class="card">
   <h1>Admin Login</h1>
@@ -334,6 +339,7 @@ footer{
  </div>
 </section>
 
+<!-- ADMIN DASHBOARD -->
 <section id="adminDashboard" class="screen">
  <div class="card wide">
   <h1>SWIFTRAY Dashboard</h1>
@@ -363,8 +369,9 @@ footer{
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
+/* SUPABASE CONNECTION */
 const SUPABASE_URL = "https://esbeloybbijlijfdewzk.supabase.co";
-const SUPABASE_KEY = "sb_publishable_070ehk-pNyPxGUuYJEIXog_p90LvDqf";
+const SUPABASE_KEY = "PASTE_YOUR_LEGACY_ANON_KEY_HERE";
 const RAY_USER_ID = "da34db01-1cff-4564-99fc-1ed942e45aa2";
 
 const supabaseClient = window.supabase.createClient(
@@ -372,6 +379,7 @@ const supabaseClient = window.supabase.createClient(
  SUPABASE_KEY
 );
 
+/* SCREEN NAVIGATION */
 function showScreen(id){
  document.querySelectorAll('.screen').forEach(function(screen){
   screen.classList.remove('active');
@@ -385,8 +393,8 @@ function showScreen(id){
  }
 }
 
-// IMPROVED GPS
-function getGPS(field){
+/* GPS LOCATION */
+function getGPS(field,button){
  if(!navigator.geolocation){
   alert("GPS is not supported by this browser.");
   return;
@@ -395,11 +403,14 @@ function getGPS(field){
  const input = document.getElementById(field);
 
  if(!window.isSecureContext){
-  alert("GPS requires a secure website connection. Open the SWIFTRAY website using HTTPS.");
+  alert("GPS requires a secure website connection. Open SWIFTRAY using HTTPS.");
   return;
  }
 
- const button = event && event.currentTarget;
+ const originalText = field === "pickup"
+  ? "📍 USE GPS FOR PICKUP"
+  : "📍 USE GPS FOR DELIVERY";
+
  if(button){
   button.disabled = true;
   button.textContent = "GETTING GPS LOCATION...";
@@ -429,9 +440,7 @@ function getGPS(field){
 
    if(button){
     button.disabled = false;
-    button.textContent = field === "pickup"
-     ? "📍 USE GPS FOR PICKUP"
-     : "📍 USE GPS FOR DELIVERY";
+    button.textContent = originalText;
    }
   },
   function(error){
@@ -449,9 +458,7 @@ function getGPS(field){
 
    if(button){
     button.disabled = false;
-    button.textContent = field === "pickup"
-     ? "📍 USE GPS FOR PICKUP"
-     : "📍 USE GPS FOR DELIVERY";
+    button.textContent = originalText;
    }
   },
   {
@@ -462,13 +469,11 @@ function getGPS(field){
  );
 }
 
-// CUSTOMER ORDER SUBMISSION THROUGH EDGE FUNCTION
+/* CUSTOMER ORDER SUBMISSION */
 document.getElementById('orderForm').addEventListener('submit',async function(e){
  e.preventDefault();
 
  const button = document.getElementById('submitButton');
- button.disabled = true;
- button.textContent = 'SUBMITTING ORDER...';
 
  const name = document.getElementById('name').value.trim();
  const phone = document.getElementById('phone').value.trim();
@@ -476,6 +481,14 @@ document.getElementById('orderForm').addEventListener('submit',async function(e)
  const delivery = document.getElementById('delivery').value.trim();
  const item = document.getElementById('item').value.trim();
  const payment = document.getElementById('payment').value;
+
+ if(!name || !phone || !pickup || !delivery || !item || !payment){
+  alert("Please complete all the required fields.");
+  return;
+ }
+
+ button.disabled = true;
+ button.textContent = 'SUBMITTING ORDER...';
 
  try{
   const {data,error} = await supabaseClient.functions.invoke(
@@ -515,18 +528,20 @@ document.getElementById('orderForm').addEventListener('submit',async function(e)
   document.getElementById('trackingInput').value = trackingNumber;
 
   document.getElementById('orderForm').reset();
+  document.getElementById('trackingResult').innerHTML = '';
+
   showScreen('tracking');
 
  }catch(error){
   alert('Connection problem. Please try again.');
-  console.error(error);
+  console.error("Unexpected order error:",error);
  }finally{
   button.disabled = false;
   button.textContent = 'CONFIRM DELIVERY ORDER';
  }
 });
 
-// ADMIN LOGIN
+/* ADMIN LOGIN */
 async function adminLogin(){
  const email = document.getElementById('adminEmail').value.trim();
  const password = document.getElementById('adminPassword').value;
@@ -554,10 +569,10 @@ async function adminLogin(){
 
  document.getElementById('adminPassword').value = '';
  showScreen('adminDashboard');
- loadOrders();
+ await loadOrders();
 }
 
-// LOAD ORDERS
+/* LOAD ORDERS */
 async function loadOrders(){
  const list = document.getElementById('ordersList');
  list.textContent = 'Loading orders...';
@@ -569,14 +584,17 @@ async function loadOrders(){
 
  if(error){
   list.textContent = 'Could not load orders: ' + error.message;
+  console.error(error);
   return;
  }
 
  const orders = data || [];
 
  document.getElementById('totalOrders').textContent = orders.length;
+
  document.getElementById('pendingOrders').textContent =
   orders.filter(o => o.delivery_status === 'Pending').length;
+
  document.getElementById('deliveredOrders').textContent =
   orders.filter(o => o.delivery_status === 'Delivered').length;
 
@@ -592,6 +610,7 @@ async function loadOrders(){
   card.className = 'order-card';
 
   const details = document.createElement('p');
+
   details.textContent =
    'Reference: ' + order.tracking_number +
    '\nCustomer: ' + order.customer_name +
@@ -613,7 +632,9 @@ async function loadOrders(){
    option.value = value;
    option.textContent = value;
 
-   if(value === order.delivery_status) option.selected = true;
+   if(value === order.delivery_status){
+    option.selected = true;
+   }
 
    status.appendChild(option);
   });
@@ -624,35 +645,44 @@ async function loadOrders(){
 
   update.onclick = async function(){
    update.disabled = true;
+   update.textContent = 'UPDATING...';
 
-   const {error} = await supabaseClient
-    .from('orders')
-    .update({
-     delivery_status:status.value,
-     updated_at:new Date().toISOString()
-    })
-    .eq('id',order.id);
+   try{
+    const {error} = await supabaseClient
+     .from('orders')
+     .update({
+      delivery_status:status.value,
+      updated_at:new Date().toISOString()
+     })
+     .eq('id',order.id);
 
-   update.disabled = false;
+    if(error){
+     alert('Update failed: ' + error.message);
+     return;
+    }
 
-   if(error){
-    alert('Update failed: ' + error.message);
-    return;
+    alert('Order status updated successfully.');
+    await loadOrders();
+
+   }catch(error){
+    console.error(error);
+    alert('Connection problem. Please try again.');
+   }finally{
+    update.disabled = false;
+    update.textContent = 'UPDATE ORDER STATUS';
    }
-
-   alert('Order status updated successfully.');
-   loadOrders();
   };
 
   card.appendChild(badge);
   card.appendChild(details);
   card.appendChild(status);
   card.appendChild(update);
+
   list.appendChild(card);
  });
 }
 
-// CUSTOMER TRACKING
+/* CUSTOMER TRACKING */
 async function trackMyOrder(){
  const reference = document.getElementById('trackingInput').value.trim();
  const result = document.getElementById('trackingResult');
@@ -685,6 +715,7 @@ async function trackMyOrder(){
   }
 
   const order = data[0];
+
   result.innerHTML = '';
 
   const card = document.createElement('div');
@@ -713,7 +744,7 @@ async function trackMyOrder(){
  }
 }
 
-// ADMIN LOGOUT
+/* ADMIN LOGOUT */
 async function adminLogout(){
  await supabaseClient.auth.signOut();
  showScreen('home');
